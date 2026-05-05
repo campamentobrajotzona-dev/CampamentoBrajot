@@ -1,0 +1,422 @@
+/* 1. IMPORTAR TIPOGRAFÍAS MODERNAS Y CLÁSICAS */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;600;800;900&display=swap');
+
+/* EL ENTORNO GLOBAL */
+.page-wrapper {
+  min-height: 100vh;
+  background-color: #050b14; 
+  font-family: 'Montserrat', sans-serif; /* Tipografía principal */
+  color: #e2e8f0;
+  padding-bottom: 60px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ORBES DE LUZ ANIMADOS */
+.glow-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.blob-blue {
+  width: 500px;
+  height: 500px;
+  background: #0082ba;
+  top: -150px;
+  left: -150px;
+  animation: float 12s infinite alternate ease-in-out;
+}
+
+.blob-gold {
+  width: 400px;
+  height: 400px;
+  background: #e59a23;
+  bottom: -100px;
+  right: -100px;
+  animation: float 10s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(50px) scale(1.1); }
+}
+
+/* BANNER */
+.hero-banner {
+  width: 100%;
+  padding: 60px 20px 40px 20px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box; /* ESTO ARREGLA EL DESVÍO */
+  display: flex;
+  justify-content: center;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.camp-logo {
+  max-width: 240px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0px 10px 25px rgba(0, 130, 186, 0.6));
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.camp-logo:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.hero-banner h1 {
+  margin: 0;
+  font-size: 3.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+.camp-subtitle {
+  font-size: 1.5rem;
+  color: #e59a23;
+  font-weight: 800;
+  margin-bottom: 30px;
+  letter-spacing: 5px;
+}
+
+.camp-badges {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.badge {
+  background: rgba(229, 154, 35, 0.15);
+  color: #fcd34d;
+  border: 1px solid rgba(229, 154, 35, 0.4);
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* CONTENEDOR CENTRAL */
+.main-content {
+  max-width: 900px;
+  margin: -10px auto 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* TARJETAS ESTILO GLASSMORPHISM */
+.card {
+  background: rgba(10, 15, 30, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+
+/* --- EFECTO PERGAMINO REALISTA --- */
+.parchment-wrapper {
+  margin: 60px auto 80px auto;
+  position: relative;
+  filter: drop-shadow(0 25px 25px rgba(0,0,0,0.6));
+  padding: 0 15px; /* Espacio para que sobresalgan los rodillos */
+}
+
+/* Rodillos de madera (arriba y abajo) */
+.parchment-wrapper::before,
+.parchment-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 38px;
+  /* Efecto cilíndrico de madera brillante */
+  background: linear-gradient(to bottom, #3e1f04 0%, #8b4513 25%, #cd853f 50%, #8b4513 75%, #291402 100%);
+  border-radius: 20px;
+  z-index: 3;
+  box-shadow: 0 15px 20px rgba(0,0,0,0.6), inset 0 0 8px rgba(0,0,0,0.8);
+  border: 1px solid #1a0c01;
+}
+
+.parchment-wrapper::before { 
+  top: -19px; 
+}
+
+.parchment-wrapper::after { 
+  bottom: -19px; 
+}
+
+.parchment-card {
+  /* Color base del papel viejo */
+  background-color: #f4e8d1;
+  /* Textura de rugosidad (SVG en línea) y oscurecimiento en los bordes laterales */
+  background-image: 
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E"),
+    linear-gradient(to right, rgba(139, 69, 19, 0.5) 0%, rgba(255,255,255,0) 6%, rgba(255,255,255,0) 94%, rgba(139, 69, 19, 0.5) 100%);
+  padding: 60px 50px;
+  position: relative;
+  z-index: 2;
+  /* Sombras internas para simular el papel quemado/desgastado */
+  box-shadow: inset 0 0 80px rgba(139, 69, 19, 0.35);
+  border-left: 2px solid #5c2e0b;
+  border-right: 2px solid #5c2e0b;
+  border-radius: 2px; /* Sin bordes curvos, es un papel enrollado */
+}
+
+.parchment-title {
+  font-family: 'Lora', serif;
+  color: #3e1f04;
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 40px;
+  border-bottom: 2px solid rgba(139, 69, 19, 0.3);
+  padding-bottom: 15px;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 0px rgba(255,255,255,0.6); /* Efecto de tinta incrustada */
+}
+
+.rules-content {
+  font-family: 'Lora', serif;
+  color: #2c1a0c;
+  line-height: 1.9;
+  font-size: 1.15rem;
+}
+
+.rule-item {
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 45px;
+  transition: all 0.3s ease;
+  border-bottom: 1px dashed rgba(139, 69, 19, 0.15);
+  padding-bottom: 12px;
+}
+
+.rule-item:last-child {
+  border-bottom: none;
+}
+
+/* El número destacado simulando tinta de pluma */
+.rule-item strong {
+  color: #8b4513;
+  position: absolute;
+  left: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-shadow: 0px 0px 1px rgba(139, 69, 19, 0.4);
+}
+
+.rule-item:hover {
+  transform: translateX(5px);
+  color: #000;
+  text-shadow: 0 0 1px rgba(0,0,0,0.2);
+}
+
+/* Ajuste móvil para el pergamino */
+@media (max-width: 768px) {
+  .parchment-card {
+    padding: 40px 25px;
+  }
+}
+/* -------------------------------------- */
+
+
+/* BOTÓN MÁGICO REVELADOR */
+.reveal-button-container {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.btn-reveal {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #0082ba 0%, #004b79 100%);
+  color: white;
+  border: 1px solid rgba(0, 130, 186, 0.5);
+  padding: 20px 50px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 130, 186, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-reveal:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 130, 186, 0.5);
+  background: linear-gradient(135deg, #00a1e6 0%, #005a91 100%);
+}
+
+/* FORMULARIO Y ANIMACIONES */
+.form-card {
+  padding: 40px;
+  border-top: 4px solid #e59a23;
+}
+
+.form-card h2 {
+  color: #fcd34d;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 40px;
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-reveal-anim {
+  animation: slideDownFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top center;
+}
+
+@keyframes slideDownFade {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.inner-fade {
+  animation: simpleFade 0.3s ease-in forwards;
+}
+
+@keyframes simpleFade {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* INPUTS ESTILO WEB3 */
+.form-row {
+  display: flex;
+  gap: 20px; /* Asegura una separación de 20px entre columnas */
+  margin-bottom: 25px;
+  flex-wrap: wrap; 
+}
+
+.form-group {
+  flex: 1 1 0; 
+  /* Le damos un ancho mínimo. Si la pantalla es más pequeña que esto, bajará a la siguiente línea */
+  min-width: 200px; 
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  transition: all 0.3s ease;
+  box-sizing: border-box; 
+}
+
+.form-group select option {
+  background-color: #0b1121;
+  color: white;
+  padding: 10px;
+}
+
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: #e59a23;
+  box-shadow: 0 0 20px rgba(229, 154, 35, 0.25);
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* CAJAS INTERNAS DEL FORMULARIO */
+.form-section-box {
+  background-color: rgba(255, 255, 255, 0.03);
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 30px;
+  margin-top: 15px;
+}
+
+.form-section-box h3 {
+  margin-top: 0;
+  color: #60a5fa;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+/* BOTÓN FINAL */
+.btn-submit {
+  font-family: 'Montserrat', sans-serif;
+  width: 100%;
+  background: linear-gradient(135deg, #e59a23 0%, #c27a13 100%);
+  color: white;
+  border: none;
+  padding: 20px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 10px 25px rgba(229, 154, 35, 0.3);
+}
+
+.btn-submit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(229, 154, 35, 0.5);
+  background: linear-gradient(135deg, #f5a623 0%, #d88210 100%);
+}
+
+/* RESPONSIVE MÓVIL */
+@media (max-width: 768px) {
+  .hero-banner h1 { font-size: 2.2rem; }
+  .camp-badges { flex-direction: column; align-items: center; gap: 10px; }
+  .form-row { flex-direction: column; gap: 0; }
+  .form-card { padding: 30px 20px; }
+  .parchment-card { padding: 40px 25px; }
+  
+  /* --- DIETA PARA LOS BOTONES EN CELULAR --- */
+  .btn-reveal {
+    padding: 14px 20px; /* Menos alto, más estilizado */
+    font-size: 1rem; /* Letra un poquito más pequeña */
+    width: 100%; /* Que ocupe el ancho de la pantalla para verse uniforme */
+    box-sizing: border-box;
+  }
+
+  .btn-submit {
+    padding: 14px; /* Menos alto */
+    font-size: 1.1rem;
+  }
+}
