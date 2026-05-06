@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { db } from '../firebase';
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import * as XLSX from 'xlsx'; // Importamos la herramienta de Excel
+import * as XLSX from 'xlsx'; 
 import './AdminPage.css';
 
 export default function AdminPage() {
@@ -51,9 +51,7 @@ export default function AdminPage() {
     ? inscripciones 
     : inscripciones.filter(j => j.iglesia === filtroIglesia);
 
-  // --- NUEVA FUNCIÓN: EXPORTAR A EXCEL ---
   const exportarAExcel = () => {
-    // 1. Preparamos los datos exactamente como queremos que se vean en Excel
     const datosExcel = inscripcionesFiltradas.map((joven, index) => ({
       "N°": index + 1,
       "Nombre Completo": joven.nombre,
@@ -77,17 +75,14 @@ export default function AdminPage() {
       "Fecha de Registro": joven.fechaRegistro ? joven.fechaRegistro.toDate().toLocaleString() : 'N/A'
     }));
 
-    // 2. Creamos el archivo
     const hoja = XLSX.utils.json_to_sheet(datosExcel);
     const libro = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(libro, hoja, "Inscripciones");
 
-    // 3. Nombramos el archivo dependiendo del filtro
     const nombreArchivo = filtroIglesia === 'Todas' 
       ? 'Campamento_Brajot_General.xlsx' 
       : `Campamento_Brajot_${filtroIglesia}.xlsx`;
 
-    // 4. Descargamos
     XLSX.writeFile(libro, nombreArchivo);
   };
 
@@ -124,9 +119,17 @@ export default function AdminPage() {
           <h2>Comparativa por Iglesias</h2>
           {datosGrafica.length > 0 ? (
             <div className="chart-container">
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={datosGrafica}>
-                  <XAxis dataKey="nombre" stroke="#64748b" />
+              {/* Se aumentó la altura general a 450px para compensar los textos inclinados */}
+              <ResponsiveContainer width="100%" height={450}>
+                {/* Se agrega un margen inferior gigante (bottom: 150) para que los nombres no se corten */}
+                <BarChart data={datosGrafica} margin={{ top: 20, right: 30, left: 0, bottom: 150 }}>
+                  <XAxis 
+                    dataKey="nombre" 
+                    stroke="#64748b" 
+                    interval={0} /* Fuerza a mostrar absolutamente TODAS las etiquetas, sin omitir ninguna */
+                    angle={-45}  /* Inclina el texto a 45 grados */
+                    textAnchor="end" /* Ancla el final del texto justo debajo de cada barra */
+                  />
                   <YAxis allowDecimals={false} stroke="#64748b" />
                   <Tooltip cursor={{fill: '#f1f5f9'}} />
                   <Bar dataKey="cantidad" fill="#e59a23" radius={[4, 4, 0, 0]} />
@@ -142,7 +145,6 @@ export default function AdminPage() {
           <div className="table-header-flex">
             <h2>Registro General</h2>
             
-            {/* NUEVA ZONA DE BOTONES: Filtro y Descarga */}
             <div className="action-buttons-container">
               <div className="filter-container">
                 <label>Filtrar por Iglesia: </label>

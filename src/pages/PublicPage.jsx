@@ -20,6 +20,7 @@ export default function PublicPage() {
   const [showForm, setShowForm] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false); 
   const [showSuccess, setShowSuccess] = useState(false);   
+  const [showError, setShowError] = useState(false); // NUEVO ESTADO PARA TARJETA ROJA
   const [errorMessage, setErrorMessage] = useState('');    
   
   const [formData, setFormData] = useState({
@@ -39,7 +40,6 @@ export default function PublicPage() {
     if (isSubmitting) return; 
     
     setIsSubmitting(true);
-    setErrorMessage(''); 
     
     try {
       const q = query(collection(db, "inscripciones"), where("documento", "==", formData.documento));
@@ -47,6 +47,7 @@ export default function PublicPage() {
 
       if (!querySnapshot.empty) {
         setErrorMessage(`El documento ${formData.documento} ya se encuentra inscrito en el campamento.`);
+        setShowError(true); // MOSTRAMOS LA TARJETA ROJA
         setIsSubmitting(false);
         return; 
       }
@@ -68,6 +69,7 @@ export default function PublicPage() {
     } catch (error) {
       console.error("Error guardando el documento: ", error);
       setErrorMessage("Hubo un error de conexión con la base de datos. Intenta de nuevo.");
+      setShowError(true);
     } finally {
       setIsSubmitting(false); 
     }
@@ -83,6 +85,10 @@ export default function PublicPage() {
   const handleVolver = () => {
     setShowSuccess(false);
     setShowForm(false);
+  };
+
+  const handleVolverError = () => {
+    setShowError(false); // Oculta el error y vuelve a mostrar el formulario intacto
   };
 
   return (
@@ -104,8 +110,8 @@ export default function PublicPage() {
 
       <main className="main-content">
         
-        {/* REGLAMENTO: Ahora está separado de la condición del botón para que no desaparezca */}
-        {!showSuccess && (
+        {/* REGLAMENTO */}
+        {!showSuccess && !showError && (
           <section className="parchment-wrapper">
              <div className="parchment-card">
               <h2 className="parchment-title">Reglamento Interno</h2>
@@ -135,8 +141,8 @@ export default function PublicPage() {
           </section>
         )}
 
-        {/* BOTÓN: Solo desaparece cuando le das clic */}
-        {!showForm && !showSuccess && (
+        {/* BOTÓN INICIAL */}
+        {!showForm && !showSuccess && !showError && (
           <div className="reveal-button-container">
             <button className="btn-reveal" onClick={() => setShowForm(true)}>
               Acepto el reglamento e Inscribirme
@@ -156,17 +162,24 @@ export default function PublicPage() {
           </section>
         )}
 
-        {/* FORMULARIO */}
-        {showForm && !showSuccess && (
+        {/* NUEVO: TARJETA DE ERROR (DOCUMENTO DUPLICADO) */}
+        {showError && (
+          <section className="card form-card error-card">
+            <div className="error-icon">✖</div>
+            <h2 className="error-title">¡Inscripción Rechazada!</h2>
+            <p className="error-text">{errorMessage}</p>
+            <p className="error-text">Por favor, verifica el número ingresado. Si crees que es un error, comunícate con la directiva.</p>
+            <button onClick={handleVolverError} className="btn-submit btn-error-volver">
+              Volver a intentar
+            </button>
+          </section>
+        )}
+
+        {/* FORMULARIO (Se oculta si hay éxito o error) */}
+        {showForm && !showSuccess && !showError && (
           <section className="card form-card form-reveal-anim">
             <h2>Hoja de Inscripción</h2>
             
-            {errorMessage && (
-              <div className="error-message">
-                ⚠️ {errorMessage}
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} className="camp-form">
               
               <div className="form-row">
