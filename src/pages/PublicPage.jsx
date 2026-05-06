@@ -1,24 +1,76 @@
 import { useState } from 'react';
 import './PublicPage.css';
+import { db } from '../firebase'; 
+import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore'; 
 
-const iglesias = Array.from({ length: 29 }, (_, i) => `Iglesia ${i + 1}`);
+const iglesias = [
+  "Iglesia Montoya Pava (Granada cede centro)", "Iglesia Bonanza Llanera (Granada)",
+  "Iglesia pedagógica (Granada)", "Iglesia Paraiso (Granada)", "Iglesia El bosque (Granada)",
+  "Iglesia El Belen (Granada)", "Iglesia Fuente de Oro (Cede centro)", "Iglesia Fuente de Oro",
+  "Iglesia Puerto Lleras", "Iglesia Puerto Limon", "Iglesia Tierra Grata",
+  "Iglesia Casibare", "Iglesia Punta Brava", "Iglesia Cacayal",
+  "Iglesia Lejanías", "Iglesia El Vergel", "Iglesia San Juan de Arama",
+  "Iglesia Manacal", "Iglesia Mesetas", "Iglesia Jardin de las Peñas",
+  "Iglesia Oriente", "Iglesia Diviso", "Iglesia La Julia",
+  "Iglesia La Uribe", "Iglesia Vista Hermosa", "Iglesia Piñal",
+  "Iglesia Guapaya", "Iglesia Caño Amarillo", "Iglesia Santo Domingo"
+];
 
 export default function PublicPage() {
   const [showForm, setShowForm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false); 
+  const [showSuccess, setShowSuccess] = useState(false);   
+  const [errorMessage, setErrorMessage] = useState('');    
+  
   const [formData, setFormData] = useState({
-    nombre: '', telefono: '', documento: '',
-    tomaMedicamentos: 'NO', cualMedicamento: '',
+    nombre: '', telefono: '', 
+    tipoDocumento: '', documento: '', 
+    genero: '',
     rh: '', talla: '',
     nombreAcudiente: '', telefonoAcudiente: '',
     municipio: '', iglesia: '',
+    tomaMedicamentos: 'NO', cualMedicamento: '',
     problemaMedico: 'NO', cualProblema: '',
     pago: '', asisteFamiliar: 'NO', cualFamiliar: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Datos del campista:", formData);
-    alert("¡Inscripción enviada exitosamente!");
+    if (isSubmitting) return; 
+    
+    setIsSubmitting(true);
+    setErrorMessage(''); 
+    
+    try {
+      const q = query(collection(db, "inscripciones"), where("documento", "==", formData.documento));
+      const querySnapshot = await getDocs(q);
+
+      if (!querySnapshot.empty) {
+        setErrorMessage(`El documento ${formData.documento} ya se encuentra inscrito en el campamento.`);
+        setIsSubmitting(false);
+        return; 
+      }
+
+      await addDoc(collection(db, "inscripciones"), {
+        ...formData, 
+        fechaRegistro: serverTimestamp() 
+      });
+
+      setShowSuccess(true);
+      
+      setFormData({
+        nombre: '', telefono: '', tipoDocumento: '', documento: '', genero: '',
+        rh: '', talla: '', nombreAcudiente: '', telefonoAcudiente: '',
+        municipio: '', iglesia: '', tomaMedicamentos: 'NO', cualMedicamento: '',
+        problemaMedico: 'NO', cualProblema: '', pago: '', asisteFamiliar: 'NO', cualFamiliar: ''
+      });
+
+    } catch (error) {
+      console.error("Error guardando el documento: ", error);
+      setErrorMessage("Hubo un error de conexión con la base de datos. Intenta de nuevo.");
+    } finally {
+      setIsSubmitting(false); 
+    }
   };
 
   const handleChange = (e) => {
@@ -28,13 +80,16 @@ export default function PublicPage() {
     });
   };
 
+  const handleVolver = () => {
+    setShowSuccess(false);
+    setShowForm(false);
+  };
+
   return (
     <div className="page-wrapper">
-      {/* ORBES DE LUZ FLOTANTES EN EL FONDO */}
       <div className="glow-blob blob-blue"></div>
       <div className="glow-blob blob-gold"></div>
 
-      {/* BANNER 100% ANCHO */}
       <header className="hero-banner">
         <div className="hero-content">
           <img src="/logo.png" alt="Logo Campamento Brajot" className="camp-logo" />
@@ -47,40 +102,41 @@ export default function PublicPage() {
         </div>
       </header>
 
-      {/* CONTENEDOR CENTRAL FLOTANTE */}
       <main className="main-content">
         
-        {/* SECCIÓN REGLAMENTO ESTILO PERGAMINO */}
-        <section className="parchment-wrapper">
-           <div className="parchment-card">
-            <h2 className="parchment-title">Reglamento Interno</h2>
-            <div className="rules-content">
-                <div className="rule-item"><strong>1.</strong> Pertenecer a la iglesia local.</div>
-                <div className="rule-item"><strong>2.</strong> Tener el permiso del pastor y líder.</div>
-                <div className="rule-item"><strong>3.</strong> Tener el permiso de los padres.</div>
-                <div className="rule-item"><strong>4.</strong> Aceptar las condiciones establecidas por la organización del campamento.</div>
-                <div className="rule-item"><strong>5.</strong> Aceptar las recomendaciones con respecto a la ropa para el campamento, no escotes, ropa ajustada, prendas sugestivas etc.</div>
-                <div className="rule-item"><strong>6.</strong> No se aceptan objetos contundentes como navajas, cuchillos, etc.</div>
-                <div className="rule-item"><strong>7.</strong> No se acepta ningún tipo de manifestación sexual como abrazos, besos, etc. entre los participantes.</div>
-                <div className="rule-item"><strong>8.</strong> Es obligación de los participantes (a excepción de enfermedad, u otros) participar de las actividades organizadas.</div>
-                <div className="rule-item"><strong>9.</strong> Es obligación portar el uniforme establecido para el campamento.</div>
-                <div className="rule-item"><strong>10.</strong> Se requiere de la Biblia en los participantes del campamento.</div>
-                <div className="rule-item"><strong>11.</strong> Se recomienda llevar un morral por comodidad, no maletas rígidas.</div>
-                <div className="rule-item"><strong>12.</strong> Se recomienda llevar ropa adecuada para las actividades del campamento.</div>
-                <div className="rule-item"><strong>13.</strong> Informar a la organización del campamento si sufre de alguna enfermedad o condición médica que requiera atención especial o medicamentos.</div>
-                <div className="rule-item"><strong>14.</strong> Se recomienda llevar linterna.</div>
-                <div className="rule-item"><strong>15.</strong> Cualquier tipo de daño que haga al establecimiento su valor corre por parte del joven.</div>
-                <div className="rule-item"><strong>16.</strong> Cumplir con los horarios establecidos por la organización del campamento, como llegada y en el campamento.</div>
-                <div className="rule-item"><strong>17.</strong> Se requiere de la totalidad del pago para participar del campamento.</div>
-                <div className="rule-item"><strong>18.</strong> No se acepta la devolución del dinero.</div>
-                <div className="rule-item"><strong>19.</strong> Las participantes que tengan niños no pueden llevar los niños al campamento.</div>
-                <div className="rule-item"><strong>20.</strong> No se aceptan teléfonos celular.</div>
+        {/* REGLAMENTO: Ahora está separado de la condición del botón para que no desaparezca */}
+        {!showSuccess && (
+          <section className="parchment-wrapper">
+             <div className="parchment-card">
+              <h2 className="parchment-title">Reglamento Interno</h2>
+              <div className="rules-content">
+                  <div className="rule-item"><strong>1.</strong> Pertenecer a la iglesia local.</div>
+                  <div className="rule-item"><strong>2.</strong> Tener el permiso del pastor y líder.</div>
+                  <div className="rule-item"><strong>3.</strong> Tener el permiso de los padres.</div>
+                  <div className="rule-item"><strong>4.</strong> Aceptar las condiciones establecidas por la organización del campamento.</div>
+                  <div className="rule-item"><strong>5.</strong> Aceptar las recomendaciones con respecto a la ropa para el campamento, no escotes, ropa ajustada, prendas sugestivas etc.</div>
+                  <div className="rule-item"><strong>6.</strong> No se aceptan objetos contundentes como navajas, cuchillos, etc.</div>
+                  <div className="rule-item"><strong>7.</strong> No se acepta ningún tipo de manifestación sexual como abrazos, besos, etc. entre los participantes.</div>
+                  <div className="rule-item"><strong>8.</strong> Es obligación de los participantes (a excepción de enfermedad, u otros) participar de las actividades organizadas.</div>
+                  <div className="rule-item"><strong>9.</strong> Es obligación portar el uniforme establecido para el campamento.</div>
+                  <div className="rule-item"><strong>10.</strong> Se requiere de la Biblia en los participantes del campamento.</div>
+                  <div className="rule-item"><strong>11.</strong> Se recomienda llevar un morral por comodidad, no maletas rígidas.</div>
+                  <div className="rule-item"><strong>12.</strong> Se recomienda llevar ropa adecuada para las actividades del campamento.</div>
+                  <div className="rule-item"><strong>13.</strong> Informar a la organización del campamento si sufre de alguna enfermedad o condición médica que requiera atención especial o medicamentos.</div>
+                  <div className="rule-item"><strong>14.</strong> Se recomienda llevar linterna.</div>
+                  <div className="rule-item"><strong>15.</strong> Cualquier tipo de daño que haga al establecimiento su valor corre por parte del joven.</div>
+                  <div className="rule-item"><strong>16.</strong> Cumplir con los horarios establecidos por la organización del campamento, como llegada y en el campamento.</div>
+                  <div className="rule-item"><strong>17.</strong> Se requiere de la totalidad del pago para participar del campamento.</div>
+                  <div className="rule-item"><strong>18.</strong> No se acepta la devolución del dinero.</div>
+                  <div className="rule-item"><strong>19.</strong> Las participantes que tengan niños no pueden llevar los niños al campamento.</div>
+                  <div className="rule-item"><strong>20.</strong> No se aceptan teléfonos celular.</div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
-        {/* BOTÓN DE REVELAR */}
-        {!showForm && (
+        {/* BOTÓN: Solo desaparece cuando le das clic */}
+        {!showForm && !showSuccess && (
           <div className="reveal-button-container">
             <button className="btn-reveal" onClick={() => setShowForm(true)}>
               Acepto el reglamento e Inscribirme
@@ -88,10 +144,29 @@ export default function PublicPage() {
           </div>
         )}
 
-        {/* SECCIÓN FORMULARIO ANIMADO */}
-        {showForm && (
+        {/* TARJETA DE ÉXITO */}
+        {showSuccess && (
+          <section className="card form-card success-card">
+            <div className="success-icon">✓</div>
+            <h2 className="success-title">¡Inscripción Exitosa!</h2>
+            <p className="success-text">Te has inscrito correctamente al <strong>Campamento BRAJOT 2026</strong>. Tus datos han sido guardados de forma segura.</p>
+            <button onClick={handleVolver} className="btn-submit" style={{marginTop: '25px', width: 'auto', padding: '15px 40px'}}>
+              Volver al inicio
+            </button>
+          </section>
+        )}
+
+        {/* FORMULARIO */}
+        {showForm && !showSuccess && (
           <section className="card form-card form-reveal-anim">
             <h2>Hoja de Inscripción</h2>
+            
+            {errorMessage && (
+              <div className="error-message">
+                ⚠️ {errorMessage}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="camp-form">
               
               <div className="form-row">
@@ -107,43 +182,81 @@ export default function PublicPage() {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>3. Documento (CC o TI)</label>
+                  <label>3. Tipo de Documento</label>
+                  <select name="tipoDocumento" value={formData.tipoDocumento} onChange={handleChange} required>
+                    <option value="">Seleccione...</option>
+                    <option value="TI">Tarjeta de Identidad (TI)</option>
+                    <option value="CC">Cédula de Ciudadanía (CC)</option>
+                    <option value="CE">Cédula de Extranjería (CE)</option>
+                    <option value="PASAPORTE">Pasaporte</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label>4. Número de Documento</label>
                   <input type="text" name="documento" value={formData.documento} onChange={handleChange} required />
                 </div>
+              </div>
+
+              <div className="form-row">
                 <div className="form-group">
-                  <label>5. Tipo de Sangre (RH)</label>
-                  <input type="text" name="rh" placeholder="Ej: O+" value={formData.rh} onChange={handleChange} required />
+                  <label>5. Género</label>
+                  <select name="genero" value={formData.genero} onChange={handleChange} required>
+                    <option value="">Seleccione...</option>
+                    <option value="Hombre">Hombre</option>
+                    <option value="Mujer">Mujer</option>
+                  </select>
                 </div>
                 <div className="form-group">
-                  <label>6. Talla de Camisa</label>
-                  <select name="talla" value={formData.talla} onChange={handleChange} required>
+                  <label>6. Tipo de Sangre (RH)</label>
+                  <select name="rh" value={formData.rh} onChange={handleChange} required>
                     <option value="">Seleccione...</option>
-                    <option value="S">S</option>
-                    <option value="M">M</option>
-                    <option value="L">L</option>
-                    <option value="XL">XL</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
                   </select>
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>7. Nombre de un Acudiente</label>
-                  <input type="text" name="nombreAcudiente" value={formData.nombreAcudiente} onChange={handleChange} required />
+                  <label>7. Talla de Camisa</label>
+                  <select name="talla" value={formData.talla} onChange={handleChange} required>
+                    <option value="">Seleccione...</option>
+                    <option value="14">14 (Juvenil)</option>
+                    <option value="16">16 (Juvenil)</option>
+                    <option value="XS">XS</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                    <option value="XXL">XXL</option>
+                  </select>
                 </div>
                 <div className="form-group">
-                  <label>8. Teléfono del Acudiente</label>
-                  <input type="tel" name="telefonoAcudiente" value={formData.telefonoAcudiente} onChange={handleChange} required />
+                  <label>8. Municipio de donde viene</label>
+                  <input type="text" name="municipio" value={formData.municipio} onChange={handleChange} required />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>9. Municipio de donde viene</label>
-                  <input type="text" name="municipio" value={formData.municipio} onChange={handleChange} required />
+                  <label>9. Nombre de un Acudiente</label>
+                  <input type="text" name="nombreAcudiente" value={formData.nombreAcudiente} onChange={handleChange} required />
                 </div>
                 <div className="form-group">
-                  <label>10. Iglesia donde se congrega</label>
+                  <label>10. Teléfono del Acudiente</label>
+                  <input type="tel" name="telefonoAcudiente" value={formData.telefonoAcudiente} onChange={handleChange} required />
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group" style={{ width: '100%' }}>
+                  <label>11. Iglesia donde se congrega</label>
                   <select name="iglesia" value={formData.iglesia} onChange={handleChange} required>
                     <option value="">-- Seleccione su iglesia --</option>
                     {iglesias.map((iglesia, index) => (
@@ -153,11 +266,10 @@ export default function PublicPage() {
                 </div>
               </div>
 
-              {/* SECCIÓN MÉDICA */}
               <div className="form-section-box">
                 <h3>Información Médica</h3>
                 <div className="form-group">
-                  <label>4. ¿Toma medicamentos?</label>
+                  <label>12. ¿Toma medicamentos?</label>
                   <select name="tomaMedicamentos" value={formData.tomaMedicamentos} onChange={handleChange}>
                     <option value="NO">NO</option>
                     <option value="SI">SÍ</option>
@@ -171,7 +283,7 @@ export default function PublicPage() {
                 )}
 
                 <div className="form-group">
-                  <label>11. ¿Algún problema o condición médica?</label>
+                  <label>13. ¿Algún problema o condición médica?</label>
                   <select name="problemaMedico" value={formData.problemaMedico} onChange={handleChange}>
                     <option value="NO">NO</option>
                     <option value="SI">SÍ</option>
@@ -185,11 +297,10 @@ export default function PublicPage() {
                 )}
               </div>
 
-              {/* SECCIÓN FINAL */}
               <div className="form-section-box">
                 <h3>Detalles Adicionales</h3>
                 <div className="form-group">
-                  <label>12. Estado del Pago</label>
+                  <label>14. Estado del Pago</label>
                   <select name="pago" value={formData.pago} onChange={handleChange} required>
                     <option value="">Seleccione...</option>
                     <option value="ABONO">Abono</option>
@@ -198,7 +309,7 @@ export default function PublicPage() {
                 </div>
 
                 <div className="form-group">
-                  <label>13. ¿Asiste con algún familiar?</label>
+                  <label>15. ¿Asiste con algún familiar?</label>
                   <select name="asisteFamiliar" value={formData.asisteFamiliar} onChange={handleChange}>
                     <option value="NO">NO</option>
                     <option value="SI">SÍ</option>
@@ -212,7 +323,13 @@ export default function PublicPage() {
                 )}
               </div>
 
-              <button type="submit" className="btn-submit">Enviar Inscripción BRAJOT</button>
+              <button 
+                type="submit" 
+                className={`btn-submit ${isSubmitting ? 'btn-disabled' : ''}`}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Enviando Datos...' : 'Enviar Inscripción BRAJOT'}
+              </button>
             </form>
           </section>
         )}

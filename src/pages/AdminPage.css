@@ -1,0 +1,246 @@
+/* Variables para mantener concordancia con PublicPage */
+:root {
+  --admin-bg: #f8fafc;
+  --admin-dark: #0f172a;
+  --admin-gold: #e59a23;
+  --admin-gold-light: #fcd34d;
+  --admin-text: #334155;
+}
+
+.admin-wrapper {
+  background-color: var(--admin-bg);
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--admin-text);
+  padding-bottom: 50px;
+}
+
+/* ENCABEZADO Y LOGO */
+.admin-header {
+  background: var(--admin-dark);
+  color: white;
+  padding: 15px 40px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  border-bottom: 3px solid var(--admin-gold);
+}
+
+.header-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-logo {
+  height: 60px; /* Tamaño ajustado para no ser gigante */
+  width: auto;
+  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.5));
+}
+
+.admin-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--admin-gold);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.admin-header p {
+  margin: 5px 0 0 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.admin-content {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TARJETAS DE ESTADÍSTICAS */
+.stats-container {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.highlight-card {
+  background: linear-gradient(135deg, var(--admin-dark) 0%, #1e293b 100%);
+  color: white;
+  border: none;
+  border-bottom: 4px solid var(--admin-gold);
+}
+
+.highlight-card h3 { color: #cbd5e1; }
+.highlight-card .stat-number { color: var(--admin-gold); }
+
+.stat-card h3 {
+  margin: 0 0 10px 0;
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.stat-number {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--admin-dark);
+}
+
+/* CAJAS GLOBALES (GRÁFICA Y TABLA) */
+.card-box {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  margin-bottom: 30px;
+  border: 1px solid #e2e8f0;
+}
+
+.card-box h2 {
+  margin-top: 0;
+  color: var(--admin-dark);
+  font-size: 1.4rem;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 10px;
+}
+
+/* FILTRO DE IGLESIAS */
+.table-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.table-header-flex h2 {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.filter-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+}
+
+.filter-container label {
+  font-weight: 600;
+  color: #475569;
+}
+
+.filter-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font-family: inherit;
+  outline: none;
+  background: white;
+}
+
+/* TABLA */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+  padding: 14px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.admin-table th {
+  background-color: var(--admin-dark);
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+}
+
+.admin-table tr:hover {
+  background-color: #f8fafc;
+}
+
+.text-center {
+  text-align: center !important;
+  color: #64748b;
+  padding: 30px !important;
+}
+
+/* BADGES DE PAGO */
+.badge-pago {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.pago-total { background-color: #dcfce7; color: #166534; }
+.pago-abono { background-color: #fef08a; color: #854d0e; }
+
+.action-buttons-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-excel {
+  background-color: #10b981; /* Verde Excel */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+  transition: all 0.2s ease;
+}
+
+.btn-excel:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-excel:active {
+  transform: translateY(0);
+}
